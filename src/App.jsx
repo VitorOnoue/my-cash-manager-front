@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Transactions from "./components/Transactions";
 import AddTransaction from "./components/AddTransaction";
+import UserInfo from "./components/UserInfo";
 
 function App() {
   const [transactions, setTransactions] = useState([
@@ -35,14 +36,21 @@ function App() {
   ]);
 
   return (
-    <div className="w-screen h-screen bg-slate-500 flex justify-center p-6">
-      <div className="w-[500px]">
-        <h1 className="text-3xl text-slate-100 font-bold text-center p-2">
-          My Cash Manager
-        </h1>
-        <Transactions transactions={transactions} />
-        <AddTransaction />
-      </div>
+    <div className="flex h-screen bg-slate-100 flex-wrap">
+      <aside className="w-64 border-r bg-slate-200">
+        sidebar
+      </aside>
+      <main className="space-y-6 grow">
+        <section className="bg-white rounded-2xl p-6">
+          header + cards
+        </section>
+        <section className="bg-white rounded-2xl p-6">
+          new transaction form + transaction list
+        </section>
+        <section className="bg-white rounded-2xl p-6">
+          dashes
+        </section>
+      </main>
     </div>
   );
 }
